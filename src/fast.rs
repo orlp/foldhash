@@ -103,7 +103,7 @@ impl<'a> Hasher for FoldHasher<'a> {
         self.write_num(i as u64);
     }
 
-    #[cfg(feature = "nightly")]
+    #[cfg(nightly)]
     #[inline(always)]
     fn write_str(&mut self, s: &str) {
         // Our write function already handles length differences.

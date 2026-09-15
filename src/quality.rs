@@ -63,7 +63,7 @@ impl<'a> Hasher for FoldHasher<'a> {
         self.inner.write_usize(i);
     }
 
-    #[cfg(feature = "nightly")]
+    #[cfg(nightly)]
     #[inline(always)]
     fn write_str(&mut self, s: &str) {
         self.inner.write_str(s);

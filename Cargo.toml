@@ -15,7 +15,6 @@ rust-version = "1.60"
 [features]
 default = ["std"]
 std = []
-nightly = []
 
 [dependencies]
 
@@ -28,6 +27,9 @@ ahash = "0.8"
 fxhash = "0.2"
 rapidhash = "3.1.0"
 chrono = "0.4"
+
+[build-dependencies]
+rustc_version = "0.4.1"
 
 [lib]
 bench = false
