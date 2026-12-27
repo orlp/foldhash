@@ -97,6 +97,8 @@ impl<'a> Hasher for FoldHasher<'a> {
     #[inline(always)]
     fn write_usize(&mut self, i: usize) {
         // u128 doesn't implement From<usize>.
+        #[cfg(target_pointer_width = "16")]
+        self.write_num(i as u16);
         #[cfg(target_pointer_width = "32")]
         self.write_num(i as u32);
         #[cfg(target_pointer_width = "64")]
